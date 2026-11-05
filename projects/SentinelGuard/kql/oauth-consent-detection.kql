@@ -1,0 +1,15 @@
+OAuthConsentsV1_CL
+| extend EventTime = todatetime(EventTime_t)
+| where OperationName == "Consent to application"
+| where ResultDescription == "Success"
+| summarize
+    ConsentCount = count(),
+    Apps = make_set(AppDisplayName_s),
+    FirstConsent = min(EventTime),
+    LastConsent = max(EventTime)
+    by UserPrincipalName_s, IPAddress, bin(EventTime, 10m)
+| where ConsentCount >= 2
+| project FirstConsent, LastConsent,
+          UserPrincipalName_s, IPAddress,
+          ConsentCount, Apps
+| sort by ConsentCount desc

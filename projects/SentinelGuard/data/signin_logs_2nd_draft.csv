@@ -1,0 +1,14 @@
+EventTime,UserPrincipalName,IPAddress,Location,ResultType,ResultDescription,AppDisplayName
+2026-09-07T01:30:00Z,priya.sharma@contoso.com,103.21.244.10,"Delhi, India",0,Success,Microsoft 365
+2026-09-07T02:52:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",501,Unknown,Microsoft 365
+2026-09-07T02:53:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",501,Unknown,Microsoft 365
+2026-09-07T02:54:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",501,Unknown,Microsoft 365
+2026-09-07T02:55:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",501,Unknown,Microsoft 365
+2026-09-07T02:56:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",501,Unknown,Microsoft 365
+2026-09-07T02:57:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",501,Unknown,Microsoft 365
+2026-09-07T03:17:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",0,Success,EHR Patient Portal
+2026-09-07T03:18:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",0,Success,EHR Patient Portal
+2026-09-07T03:19:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",0,Success,EHR Patient Portal
+2026-09-07T03:20:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",0,Success,EHR Patient Portal
+2026-09-07T03:21:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",0,Success,EHR Patient Portal
+2026-09-07T03:22:00Z,priya.sharma@contoso.com,185.220.101.45,"Bucharest, Romania",0,Success,EHR Patient Portal

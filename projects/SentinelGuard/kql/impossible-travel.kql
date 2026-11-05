@@ -1,0 +1,25 @@
+let SuccessfulLogins =
+    SigninLogsV4_CL
+    | where ResultType == 0
+    | project UserPrincipalName_s,
+              EventTime = EventTime_t,
+              IPAddress,
+              Location_s;
+SuccessfulLogins
+| join kind=inner (
+    SuccessfulLogins
+) on UserPrincipalName_s
+| where EventTime < EventTime1
+| where Location_s != Location_s1
+| extend TimeDiffMinutes =
+    datetime_diff('minute', EventTime1, EventTime)
+| where TimeDiffMinutes between (1 .. 120)
+| project UserPrincipalName_s,
+          FirstLocation = Location_s,
+          FirstIP = IPAddress,
+          FirstTime = EventTime,
+          SecondLocation = Location_s1,
+          SecondIP = IPAddress1,
+          SecondTime = EventTime1,
+          TimeDiffMinutes
+| order by TimeDiffMinutes asc  

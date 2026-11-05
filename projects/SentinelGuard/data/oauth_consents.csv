@@ -1,0 +1,6 @@
+EventTime,UserPrincipalName,OperationName,AppDisplayName,IPAddress,ResultDescription
+2026-09-07T09:12:00Z,arjun.mehta@contoso.com,Consent to application,Microsoft Teams,103.21.244.10,Success
+2026-09-07T11:40:00Z,priya.sharma@contoso.com,Consent to application,Microsoft Outlook,103.21.244.10,Success
+2026-09-07T03:25:00Z,priya.sharma@contoso.com,Consent to application,PatientSync Backup,185.220.101.45,Success
+2026-09-07T03:26:00Z,priya.sharma@contoso.com,Consent to application,MedVault Exporter,185.220.101.45,Success
+2026-09-07T14:05:00Z,sneha.iyer@contoso.com,Consent to application,Microsoft SharePoint,103.21.244.11,Success

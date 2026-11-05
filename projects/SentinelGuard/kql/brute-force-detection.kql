@@ -1,0 +1,10 @@
+let threshold=5;
+SigninLogsV4_CL
+| where ResultType !=0
+| summarize  FailedAttempts= count()
+    by IPAddress, UserPrincipalName_s, bin(TimeGenerated,10m)
+| where FailedAttempts >= threshold
+| extend AccountCustomEntity = UserPrincipalName_s,
+         IPCustomEntity = IPAddress
+| project TimeGenerated, UserPrincipalName_s, IPAddress, FailedAttempts, AccountCustomEntity, IPCustomEntity
+|sort by FailedAttempts desc

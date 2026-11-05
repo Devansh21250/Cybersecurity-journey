@@ -1,0 +1,89 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": " Contoso Health — SOC Threat Monitoring Dashboard\r\n \r\n Analyst: Devansh Singh\r\n\r\n Purpose: \r\n Demonstrate security monitoring and threat detection for a simulated healthcare environment using Microsoft Sentinel, Azure Log Analytics and Kusto Query Language (KQL).\r\n\r\nDashboard overview\r\n\r\nThis workbook summarises simulated sign-in activity, failed authentication attempts, foreign-location EHR access, OAuth application consent activity and bulk access to patient records. It brings the results of the lab's detection queries into a single monitoring view.\r\n\r\nData disclaimer\r\n\r\nThis is an educational security-monitoring lab using synthetic sign-in, OAuth and EHR audit events. The activity, identities and patient records are simulated and do not represent a real security incident or actual patient data."
+      },
+      "name": "text - 2"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SigninLogsV4_CL\n| extend EventTime = todatetime(EventTime_t)\n| where ResultType == 0\n| where AppDisplayName_s contains \"EHR\"\n    or AppDisplayName_s contains \"Patient\"\n    or AppDisplayName_s contains \"Healthcare\"\n| where isnotempty(Location_s)\n| where Location_s !contains \"India\"\n| summarize\n    SuccessfulForeignEHRSignIns = count(),\n    UniqueUsers = dcount(UserPrincipalName_s),\n    SourceIPs = make_set(IPAddress),\n    Locations = make_set(Location_s)",
+        "size": 1,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "table",
+        "tileSettings": {
+          "showBorder": false
+        }
+      },
+      "name": "query - 2"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SigninLogsV4_CL\r\n| extend EventTime = EventTime_t\r\n| where UserPrincipalName_s == \"priya.sharma@contoso.com\"\r\n| project EventTime, ResultDescription, IPAddress, Location_s, AppDisplayName_s\r\n| sort by EventTime asc",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "table"
+      },
+      "name": "query - 2"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "SigninLogsV4_CL\r\n| where ResultType != 0\r\n| summarize FailedAttempts = count()\r\n    by IPAddress, Location_s\r\n| extend ThreatSource = strcat(IPAddress, \" — \", Location_s)\r\n| top 10 by FailedAttempts\r\n| project ThreatSource, FailedAttempts\r\n| render barchart",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "visualization": "barchart"
+      },
+      "name": "query - 3"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "EHRAuditV1_CL\r\n| extend EventTime = EventTime_t\r\n| summarize UniquePatients = dcount(PatientID_s),\r\n            TotalEvents = count(),\r\n            ExportEvents = countif(Action_s == \"EXPORT\"),\r\n            FirstAccess = min(EventTime),\r\n            LastAccess = max(EventTime)",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "query - 4"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "OAuthConsentsV1_CL\r\n| extend EventTime = EventTime_t\r\n| where AppDisplayName_s !contains \"Microsoft\"\r\n| project EventTime, UserPrincipalName_s, AppDisplayName_s, IPAddress\r\n| sort by EventTime desc",
+        "size": 0,
+        "timeContext": {
+          "durationMs": 604800000
+        },
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces"
+      },
+      "name": "query - 5"
+    }
+  ],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

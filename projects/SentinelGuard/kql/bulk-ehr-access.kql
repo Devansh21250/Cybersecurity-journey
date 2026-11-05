@@ -1,0 +1,11 @@
+EHRAuditV1_CL
+| extend EventTime = todatetime(EventTime_t)
+| summarize
+    RecordsAccessed = dcount(PatientID_s),
+    TotalEvents = count(),
+    Actions = make_set(Action_s)
+    by UserPrincipalName_s, IPAddress, bin(EventTime, 5m)
+| where RecordsAccessed >= 5
+| project EventTime, UserPrincipalName_s,
+          IPAddress, RecordsAccessed, TotalEvents, Actions
+| sort by EventTime asc

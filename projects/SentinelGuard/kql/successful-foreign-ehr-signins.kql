@@ -1,0 +1,10 @@
+SigninLogsV4_CL
+| where ResultType == 0
+| where AppDisplayName_s contains "EHR" or AppDisplayName_s contains "Patient" or AppDisplayName_s contains "Healthcare"
+| where isnotempty(Location_s)
+| where Location_s !contains "India"
+| summarize
+    SuccessfulForeignEHRSignIns = count(),
+    UniqueUsers = dcount(UserPrincipalName_s),
+    SourceIPs = make_set(IPAddress),
+    Locations = make_set(Location_s)
